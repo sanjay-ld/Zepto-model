@@ -1,0 +1,6 @@
+- `[x]` Task 4: Product Details Page
+- `[x]` Task 5: Empty Cart Validation at Checkout
+- `[x]` Task 3: Address Management in Settings
+- `[x]` Task 1: My Orders Section & Tracking
+- `[x]` Task 2: Offline Functionality / Caching
+- `[x]` Task 6: Push Notifications Service

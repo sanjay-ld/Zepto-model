@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -33,10 +34,13 @@ public class CartActivity extends AppCompatActivity {
         int totalAmount = calculateTotal(); // Calculate total once and store it
 
         btnCheckout.setOnClickListener(v -> {
-
-            Intent intent = new Intent(CartActivity.this, PaymentActivity.class);
-            intent.putExtra("TOTAL_AMOUNT", totalAmount);
-            startActivity(intent);
+            if (cartItems.isEmpty()) {
+                Toast.makeText(CartActivity.this, "Your cart is empty. Add products to continue.", Toast.LENGTH_SHORT).show();
+            } else {
+                Intent intent = new Intent(CartActivity.this, PaymentActivity.class);
+                intent.putExtra("TOTAL_AMOUNT", totalAmount);
+                startActivity(intent);
+            }
         });
     }
 

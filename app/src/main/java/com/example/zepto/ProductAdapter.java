@@ -47,6 +47,16 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         holder.tvQuantity.setText(product.getQuantity());
         holder.imageView.setImageResource(product.getImageResId());
 
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(mContext, ProductDetailActivity.class);
+            intent.putExtra("PRODUCT_NAME", product.getName());
+            intent.putExtra("PRODUCT_IMAGE", product.getImageResId());
+            intent.putExtra("PRODUCT_PRICE", product.getPrice());
+            intent.putExtra("PRODUCT_MRP", product.getMrp());
+            intent.putExtra("PRODUCT_QUANTITY", product.getQuantity());
+            mContext.startActivity(intent);
+        });
+
         holder.btnAddToCart.setOnClickListener(v -> {
             holder.btnAddToCart.setVisibility(View.GONE);
             holder.cartContainer.setVisibility(View.VISIBLE);
